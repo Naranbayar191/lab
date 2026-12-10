@@ -1,37 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        #car1{
+            width:250px;
+            position:absolute;
+            margin-left: 0px;
+            margin-top: 0px;
+            mix-blend-mode:multiply;
+        }
+        #car2{
+            width:300px;
+            position: absolute;
+            margin-left: -20px;
+            margin-top: 150px;
+        }
+    </style>
 </head>
-<body>
-    <script>
-        let uldegdel=0;
-        function orlogo(n) {
-            uldegdel +=n;
+<body style="margin:0 auto">
+<div style="width:100%; background-image: url(./zam.png); height:400px">
+    <img id="car1" src="./car1.png"/>
+    <img id="car2" src="./car2.png"/>
+</div>
+<input type="text" id="command" onkeypress="uraldah(event)"/>
+<script>
+    let car1=document.getElementById("car1");
+    let car2=document.getElementById("car2");
+    let go1=0;
+    let go2=-20;
+    function uraldah(event){
+        if(event.code=="KeyD"){
+            go1+=50;
+            car1.style.marginLeft=go1+"px";
+        }else if(event.code=="KeyF"){
+            go2+=50;
+            car2.style.marginLeft=go2+"px";
         }
-        function zarlaga(n) {
-            uldegdel -=n+100;
+        if(go1>1650){
+            alert("1-р машин түрүүллээ");
+            tseverleh();
+        }else if(go2>1650){
+            alert("2-р машин түрүүллээ");
+            tseverleh();
         }
-          let pass=" ";
-          while (true) {
-            pass=prompt("Нууц үгээ зөв оруулна уу");
-            if (pass=="123"){
-                while (true) {
-                    let songolt=prompt("1. Орлого\n2. Зарлaga\n3. Үлдэгдэл харах\n4. Гарах");
-                if (songolt==1){
-            let mungundun=parseInt(prompt("Та орлого оруулах мөнгөн дүнгээ оруулна уу"));
-            orlogo(mungundun);
-          }
-          else if (songolt==2){
-            let mungundun=parseInt(prompt("Та зарлага гаргах мөнгөн дүнгээ оруулна уу"));
-            zarlaga(mungundun);
-          }
-          else if (songolt==3){
-            alert("Таны дансны үлдэгдэл: "+uldegdel);
-          }
-          else if (songolt==4)
-         break;
-                }}}
-    </script>
+    }
+    function tseverleh(){
+        car1.style.marginLeft="0px";
+        car2.style.marginLeft="-20px";
+        go1=0;
+        go2=-20;
+    }
+    document.addEventListener("keydown", uraldah);
+</script>
 </body>
 </html>
