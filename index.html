@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let uldegdel=0;
+        function orlogo(n) {
+            uldegdel +=n;
+        }
+        function zarlaga(n) {
+            uldegdel -=n+100;
+        }
+          let pass=" ";
+          while (true) {
+            pass=prompt("Нууц үгээ зөв оруулна уу");
+            if (pass=="123"){
+                while (true) {
+                    let songolt=prompt("1. Орлого\n2. Зарлaga\n3. Үлдэгдэл харах\n4. Гарах");
+                if (songolt==1){
+            let mungundun=parseInt(prompt("Та орлого оруулах мөнгөн дүнгээ оруулна уу"));
+            orlogo(mungundun);
+          }
+          else if (songolt==2){
+            let mungundun=parseInt(prompt("Та зарлага гаргах мөнгөн дүнгээ оруулна уу"));
+            zarlaga(mungundun);
+          }
+          else if (songolt==3){
+            alert("Таны дансны үлдэгдэл: "+uldegdel);
+          }
+          else if (songolt==4)
+         break;
+                }}}
+    </script>
+</body>
+</html>
